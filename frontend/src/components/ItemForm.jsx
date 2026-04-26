@@ -7,6 +7,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
       category: "",
       price: "",
       description: "",
+      stockQuantity: "",
       imageUrl: "",
     }
   );
@@ -21,6 +22,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
     onSubmit({
       ...formData,
       price: Number(formData.price),
+      stockQuantity: Number(formData.stockQuantity),
     });
   };
 
@@ -48,6 +50,15 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
         name="description"
         rows="4"
         value={formData.description}
+        onChange={handleChange}
+        required
+      />
+
+      <label>Stock Quantity</label>
+      <input
+        type="number"
+        name="price"
+        value={formData.stockQuantity}
         onChange={handleChange}
         required
       />
